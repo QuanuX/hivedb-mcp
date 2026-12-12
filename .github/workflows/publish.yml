@@ -1,0 +1,61 @@
+name: Verify release and publish MCP metadata
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified descriptor to the official MCP Registry
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify exact GitHub release and run the packaged server
+        shell: bash
+        run: |
+          set -euo pipefail
+          pkg=hivedb-mcp-0.1.0.mcpb
+          url="https://github.com/QuanuX/hivedb-mcp/releases/download/v0.1.0/$pkg"
+          test "$(jq -r '.packages[0].identifier' server.json)" = "$url"
+          test "$(jq -r '.name' server.json)" = 'io.github.QuanuX/hivedb'
+          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/$pkg"
+          cd "$RUNNER_TEMP"
+          printf '%s  %s\n' "$(jq -r '.packages[0].fileSha256' "$GITHUB_WORKSPACE/server.json")" "$pkg" | shasum -a 256 -c -
+          unzip -q "$pkg" -d bundle
+          cmp bundle/manifest.json "$GITHUB_WORKSPACE/packaging/manifest.json"
+          diff -qr bundle/skills "$GITHUB_WORKSPACE/skills"
+          sh "$GITHUB_WORKSPACE/tests/protocol.sh" "$RUNNER_TEMP/bundle/bin/hivedb-mcp"
+          sh "$GITHUB_WORKSPACE/tests/roundtrip.sh" "$RUNNER_TEMP/bundle/bin/hivedb-mcp"
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'QuanuX/hivedb-mcp'
+    needs: verify
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify official publisher and publish with repository identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSL --retry 3 "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/$archive" -o "$RUNNER_TEMP/$archive"
+          printf '%s  %s\n' 0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6 "$RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" validate server.json
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish server.json

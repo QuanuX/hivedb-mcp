@@ -4,7 +4,7 @@ The host starts `hivedb-mcp` as a local process. Model Context Protocol (MCP) re
 
 ## 1. Start with the demo
 
-Choose **one registration** per host. For direct configuration, use the absolute path to the installed executable or the unpacked bundle's `bin/hivedb-mcp` launcher. The process must run on the same machine as the selected capture. Keep `args` empty for the bundled five-tick demo.
+Choose **one registration** per host. The native bundle targets Linux and macOS on x86-64 and ARM64. For direct configuration, use the absolute path to the installed executable or the unpacked bundle's `bin/hivedb-mcp` launcher. Keep the platform subdirectories beside the launcher. Run the process on the same machine as the selected capture. Keep `args` empty for the bundled five-tick demo.
 
 Each snippet adds a single server named `hivedb`. Replace `/absolute/path/to/bin/hivedb-mcp` with the real path. If a config already exists, merge the table or just the `hivedb` entry into it. Keep any existing servers, workspace policies and approvals. If the key is taken, choose another name.
 
@@ -16,7 +16,7 @@ Each snippet adds a single server named `hivedb`. Replace `/absolute/path/to/bin
 | [Claude Code](https://code.claude.com/docs/en/mcp) | [claude-code.json](../clients/claude-code.json) | `.mcp.json` in a project | [`.claude/skills`](https://code.claude.com/docs/en/skills) |
 | [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) | [claude-desktop.json](../clients/claude-desktop.json) | `claude_desktop_config.json` in the application's configuration directory | [Import each skill separately](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) |
 
-Claude Desktop users can also open the release's `.mcpb` file with [Desktop Extensions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop). Use the direct JSON configuration if you need explicit launch arguments.
+Claude Desktop users can also open the release's `.mcpb` file with [Desktop Extensions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop). Leave **Closed capture or demo** set to `demo` for the first run. You can change it to an absolute capture path later. Use the direct JSON configuration if you need to supply verification pins.
 
 ## 2. Install the project skills
 
