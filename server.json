@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.QuanuX/hivedb",
+  "title": "HiveDB",
+  "description": "Replay HiveDB ticks, verify receipts and filter geospatial events in a local read-only session.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/QuanuX/hivedb-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://quanux.org/HiveDB",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/QuanuX/hivedb-mcp/releases/download/v0.1.0/hivedb-mcp-0.1.0.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "226a8246151c964530d4a0fc50dbb06835393c47be706c35f2da08708f4ac805",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
