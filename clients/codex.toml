@@ -1,0 +1,5 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+[mcp_servers.hivedb]
+command = "/absolute/path/to/bin/hivedb-mcp"
+args = []

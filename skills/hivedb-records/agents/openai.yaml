@@ -1,0 +1,7 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+interface:
+  display_name: "HiveDB Records"
+  short_description: "Trace linked events and check commit receipts"
+  brand_color: "#A27BFF"
+  default_prompt: "Use $hivedb-records to trace a recorded fill back to its decision using my event schema."

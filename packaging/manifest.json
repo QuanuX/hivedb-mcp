@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "hivedb",
+  "display_name": "HiveDB",
+  "version": "0.1.0",
+  "description": "Replay HiveDB ticks, inspect receipts and filter geotagged events in a local read-only session.",
+  "long_description": "Start with five synthetic ticks or select a closed HiveDB tick file or record directory. Six read-only tools inspect a pinned session, reconstruct the market at an arrival cutoff, look up receipts, read sparse fields and filter recorded points by geographic bounds. No database service, cloud account or listening port is required. Capture values may reach the model provider. See the client guide for configuration, platform requirements and verification.",
+  "author": {
+    "name": "QuanuX",
+    "url": "https://quanux.org/HiveDB"
+  },
+  "homepage": "https://quanux.org/HiveDB",
+  "documentation": "https://github.com/QuanuX/hivedb-mcp/blob/main/docs/clients.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/QuanuX/hivedb-mcp"
+  },
+  "support": "https://quanux.org/contact",
+  "license": "AGPL-3.0-only",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/hivedb-mcp",
+    "mcp_config": {
+      "command": "/bin/sh",
+      "args": [
+        "${__dirname}/bin/hivedb-mcp",
+        "--capture",
+        "${user_config.capture}"
+      ]
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "linux"
+    ]
+  },
+  "user_config": {
+    "capture": {
+      "type": "string",
+      "title": "Closed capture or demo",
+      "description": "Use demo for the built-in example, or enter the absolute path of a trusted closed tick file or record directory. The server can read this capture for the duration of the session.",
+      "default": "demo",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+interface:
+  display_name: "HiveDB Replay"
+  short_description: "Reconstruct the tick visible at an arrival cutoff"
+  brand_color: "#A27BFF"
+  default_prompt: "Use $hivedb-replay to compare what was known through arrivals 3 and 4 at exchange time 85 ns."

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hivedb": {
+      "command": "/absolute/path/to/bin/hivedb-mcp",
+      "args": []
+    }
+  }
+}

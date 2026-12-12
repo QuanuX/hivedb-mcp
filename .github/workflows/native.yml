@@ -1,0 +1,49 @@
+name: Native HiveDB MCP
+on:
+  push:
+    branches: [main]
+    paths-ignore: [server.json, '**.md', '.github/workflows/publish.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, target: linux-x86_64}
+          - {os: ubuntu-24.04-arm, target: linux-arm64}
+          - {os: macos-15, target: darwin-arm64}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build pinned read-only engine and MCP transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            export CC=clang-18 CXX=clang++-18
+          fi
+          uname -sm
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 3
+          ctest --test-dir build --output-on-failure --no-tests=error
+          cmake --install build --prefix "$RUNNER_TEMP/install"
+          "$RUNNER_TEMP/install/bin/hivedb-mcp" --version
+          sh scripts/install-skills.sh "$RUNNER_TEMP/skills"
+          test "$(find "$RUNNER_TEMP/skills" -name SKILL.md | wc -l)" -eq 3
+          cd build
+          shasum -a 256 hivedb-mcp > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            build/hivedb-mcp
+            build/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 3

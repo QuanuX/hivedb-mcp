@@ -1,0 +1,10 @@
+/build*/
+/out/
+*.mcpb
+*.zip
+.DS_Store
+*.hive
+!tests/demo.hive
+*.hvr
+!tests/fixtures/**/*.hvr
+!tests/fixtures/**/manifest.hive

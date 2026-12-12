@@ -1,0 +1,7 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+interface:
+  display_name: "HiveDB Geospatial"
+  short_description: "Filter recorded points inside a geographic box"
+  brand_color: "#A27BFF"
+  default_prompt: "Use $hivedb-geospatial to check a bounded record range for locations inside my requested area."
